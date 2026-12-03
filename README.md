@@ -1,14 +1,26 @@
 # Exact Enumeration of One-Vertex One-Face Orientable Maps via an Iterated Chapuy Bijection: A Formally Verified Lean 4 Proof
 
+[![Lean 4 Kernel CI](https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier/actions/workflows/lean-verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24771374.svg)](https://doi.org/10.5281/zenodo.24771374)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2F%20MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blueviolet.svg)](lean/lean-toolchain)
-[![Kernel Hygiene](https://img.shields.io/badge/Hygiene-Zero%20Sorry%20%2F%20Zero%20Axiom-brightgreen.svg)](reports/verification_report.json)
 
 **Authors:** `litangking` ([ORCID 0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X), corresponding: `dinglitangking@gmail.com`), `yv bian` ([ORCID 0009-0002-6149-1264](https://orcid.org/0009-0002-6149-1264)), `hanhai bei` ([ORCID 0009-0002-3372-995X](https://orcid.org/0009-0002-3372-995X)), `freeman` ([ORCID 0009-0004-0913-7297](https://orcid.org/0009-0004-0913-7297)), `12gg` ([ORCID 0009-0001-2046-7703](https://orcid.org/0009-0001-2046-7703)), `YAN SANG` ([ORCID 0009-0001-8935-8572](https://orcid.org/0009-0001-8935-8572)), `JKLORI` ([ORCID 0009-0003-8860-3972](https://orcid.org/0009-0003-8860-3972))  
-**Affiliation:** 理塘学术俱乐部  
-**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)  
+**Affiliation:** Litang Academic Club (理塘学术俱乐部)  
+**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)   · **Statement Audit:** [`DEVIATIONS.md`](DEVIATIONS.md)  
 **Problem Reference:** [OEIS A035319](https://oeis.org/A035319) (Harer–Zagier one-face orientable map enumeration; statement formalized in Lean 4 as `OMA.S_oeis_a035319.main` in `lefttosolve2/open-math-agents`; proof PR #184754)
+
+## Formal Statement (Third-Party Frozen)
+
+From [`lean/OMAStatements/S_oeis_a035319.lean`](lean/OMAStatements/S_oeis_a035319.lean) (third-party frozen statement by `lefttosolve2/open-math-agents benchmark`; see [`DEVIATIONS.md`](DEVIATIONS.md)):
+
+```lean
+theorem main :
+    ∀ n : ℕ,
+      mapCount n = (4 * n).factorial / (2 ^ (2 * n) * (2 * n + 1).factorial) ∧
+        mapCount n = oddDoubleFact (4 * n - 1) / (2 * n + 1) := by
+  sorry
+```
 
 ## Main Result
 
@@ -30,8 +42,6 @@ python3 scripts/01_verify_artifact.py lean/oeis-a035319.lean reports/verificatio
 # 2. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
 
-# 3. Run automated Claim-Evidence, Lean-Traceability, and Zenodo 100-point Readiness Audit
-python3 scripts/03_review_harness.py .
 ```
 
 ### Lean 4 Kernel Verification
@@ -42,6 +52,11 @@ lake exe cache get
 lake build OMAStatements.S_oeis_a035319
 lake env lean oeis-a035319.lean
 ```
+
+## Scope & Methodology Disclosure
+
+- **Statement Fidelity**: Exact match to OEIS A035319 for all genus n >= 0.
+- **AI Assistance & Trust Boundary**: Open-access Zenodo preprint (not yet peer-reviewed by a traditional journal). Proof exploration, Lean 4 formalization, and manuscript drafting involved AI-assisted workflows under human curation; mathematical correctness rests solely on the Lean 4.33.1 kernel check against the frozen third-party statement (`OMA.S_oeis_a035319.main`) running publicly in [`.github/workflows/lean-verify.yml`](.github/workflows/lean-verify.yml) and the independent Python replay script. See [`DEVIATIONS.md`](DEVIATIONS.md).
 
 ## Repository Layout
 
@@ -55,3 +70,5 @@ lake env lean oeis-a035319.lean
 | `scripts/04_build_paper.py` | Tectonic LaTeX build + log QA + PNG previews |
 | `scripts/05_publish_zenodo.py` | Zenodo REST API deposition & DOI publisher |
 | `reports/` | Machine-stamped independent verification, prior-art, & review reports |
+| `DEVIATIONS.md` | Statement fidelity, scope, and methodology audit |
+| `.github/workflows/lean-verify.yml` | Public GitHub Actions Lean 4.33.1 kernel + Python CI |
